@@ -229,6 +229,9 @@ curl -4 -sS -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github
 
 API 拿不到权限或被限流时,退回 GitHub 网站:打开 `github.com/new` 建空库(同样不勾初始化),再按上面第 3 步接本地;推完刷新仓库页面,能看到文件和提交即算通过。
 
+判据:仓库已建立,远端默认分支能看到本次文件与提交,README 与公开范围符合预期。
+停点:建公开仓库、改可见性、推送首批文件前必须让用户确认;私有备份仓同样先说明范围。
+
 
 
 ## 支线 ③ · 远端维护
@@ -260,6 +263,9 @@ curl -4 -sS -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github
 
 退回网站:仓库页右侧 `Releases` → `Draft a new release`,填版本号 → `Create new tag on publish`。
 
+判据:分支与标签清理后主线仍可正常拉取;Release 页面能看到对应版本、说明和附件。
+停点:删除远端分支或标签、修改仓库描述与可见性前必须单独确认。
+
 
 ## 支线 ④ · 正式发布
 
@@ -272,6 +278,9 @@ curl -4 -sS -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github
 不用：其余技能，只有需要改文档时才用门面三个。
 
 提醒：`git-ship` 一调用就是全流程授权（会自动合并到 main），只在用户明确要求正式发布时才走这条。
+
+判据：PR 状态为 `MERGED`，远端头分支已清理，本地 `main` 已同步；不是「已创建」或「已开启自动合并」。
+停点：调用 `git-ship` 前必须由用户明确表达完整发布意图；只提 PR 或只推送不走这条。
 
 ## 下一步可以补什么
 

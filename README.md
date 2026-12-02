@@ -51,6 +51,8 @@ npx skills add hayou2002/wf-github-ops
 - [wf-maker](https://github.com/hayou2002/wf-maker):把流程做成工作流 Skill
 - [wf-design](https://github.com/hayou2002/wf-design):网页、演示、图片、正式文件
 - [wf-vibecode](https://github.com/hayou2002/wf-vibecode):日常 Vibe Coding
+- [wf-hana-app](https://github.com/hayou2002/wf-hana-app):Hana 扩展应用开发
+- [wf-dsh-plugin](https://github.com/hayou2002/wf-dsh-plugin):给 DeepSeek Harness 写插件
 
 ## 许可
 

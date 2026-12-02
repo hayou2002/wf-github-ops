@@ -2,20 +2,21 @@
 
 > 由 wf-maker 生成，请勿手改；要改就改 `sources.json` 后重跑 `wf.py env`。
 
-更新时间：2026-11-17
+更新时间：2026-12-02
 
 ## 技能依赖
 
-| 技能 | 关系 | 来源 | 安装方式 |
-| --- | --- | --- | --- |
-| beautify-github-readme | 引用 | GitHub oil-oil/beautify-github-readme › skills/beautify-github-readme | npx skills add oil-oil/beautify-github-readme --skill beautify-github-readme |
-| git-ship | 引用 | GitHub oil-oil/git-ship | npx skills add oil-oil/git-ship |
-| oil-code-review | 引用 | GitHub oil-oil/oil-dev-skills › skills/oil-code-review | npx skills add oil-oil/oil-dev-skills --skill oil-code-review |
-| oil-diff | 引用 | GitHub oil-oil/oil-diff | npx skills add oil-oil/oil-diff |
-| oil-explore | 引用 | GitHub oil-oil/oil-dev-skills › skills/oil-explore | npx skills add oil-oil/oil-dev-skills --skill oil-explore |
-| oil-govern | 引用 | GitHub oil-oil/oil-dev-skills › skills/oil-govern | npx skills add oil-oil/oil-dev-skills --skill oil-govern |
-| oil-tone | 引用 | GitHub oil-oil/oil-tone › skills/oil-tone | npx skills add oil-oil/oil-tone --skill oil-tone |
-| oil-visual | 引用 | GitHub oil-oil/oil-visual | npx skills add oil-oil/oil-visual |
+| 技能 | 版本 | 关系 | 来源 | 安装方式 |
+| --- | --- | --- | --- | --- |
+| beautify-github-readme | — | 引用 | GitHub oil-oil/beautify-github-readme › skills/beautify-github-readme | npx skills add oil-oil/beautify-github-readme --skill beautify-github-readme |
+| git-ship | 1.1.0 | 引用 | GitHub oil-oil/git-ship | npx skills add oil-oil/git-ship |
+| oil-code-review | 0.4.1 | 引用 | GitHub oil-oil/oil-dev-skills › skills/oil-code-review | npx skills add oil-oil/oil-dev-skills --skill oil-code-review |
+| oil-diff | 0.1.0 | 引用 | GitHub oil-oil/oil-diff | npx skills add oil-oil/oil-diff |
+| oil-explore | 0.4.0 | 引用 | GitHub oil-oil/oil-dev-skills › skills/oil-explore | npx skills add oil-oil/oil-dev-skills --skill oil-explore |
+| oil-govern | 0.6.0 | 引用 | GitHub oil-oil/oil-dev-skills › skills/oil-govern | npx skills add oil-oil/oil-dev-skills --skill oil-govern |
+| oil-tone | — | 引用 | GitHub oil-oil/oil-tone › skills/oil-tone | npx skills add oil-oil/oil-tone --skill oil-tone |
+| oil-visual | — | 引用 | GitHub oil-oil/oil-visual | npx skills add oil-oil/oil-visual |
+| wf-agent-team | 0.18.1 | 引用 | GitHub hayou2002/wf-agent-team | npx skills add hayou2002/wf-agent-team |
 
 ## 自定义配置
 

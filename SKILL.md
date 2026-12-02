@@ -3,7 +3,7 @@ name: wf-github-ops
 description: "本地 Git 整理与 GitHub 上传,先走这条:盘点 → 定范围 → 体检 → 提交 → 推送 → 回读验证,再收拾远端描述、README 与 Release。触发场景:用户说「整理一下本地的 git」「把这些改动传到 GitHub」「把某个目录建成仓库传上去」「发个 Release」,或第一次把项目放上 GitHub。不用于只想看改动讲了什么、单纯改代码;要走分支加 PR 的正式发布交给 git-ship。"
 license: MIT
 metadata:
-  version: "0.2.5"
+  version: "0.3.1"
 ---
 
 # 本地 Git 整理与 GitHub 上传
@@ -57,6 +57,12 @@ metadata:
 ## 我的习惯与红线
 
 见 [habits.md](references/habits.md)。先按「凭据不进库、破坏性操作先问」执行。
+
+## 显式小队
+
+- 只有用户明确点名 `wf-agent-team`、小队模式或子 Agent 时才进入组队规划；本流程不主动提议、评估或派遣。
+- 提交、推送、远端维护与 Release 仍由本工作流决定停点；子 Agent 不自行推送或修改远端。
+- 普通备份上传和小范围盘点直接办理，不为了走团队增加调用。
 
 ## 依赖与环境
 

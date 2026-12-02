@@ -4,7 +4,9 @@
 
 ## 红线
 
-- 新建仓库必须带 README 和 `assets/readme/hero.svg`;用 `beautify-github-readme` 生成,不要等用户提醒。
+- 新建仓库**必须**带 README 和 `assets/readme/hero.svg`;用 `beautify-github-readme` 生成,不要等用户提醒。
+  公开私有一视同仁 —— 用户明确说过喜欢带 hero 的样子,私有仓库也要生成。
+  实现默认走纯 SVG(`viewBox` 1200 宽、`width="100%"`、系统字体),动效 GIF 只有用户点名才做。
 
 - 每次升版本必须同步 GitHub Release:tag 与 `vX.Y.Z` 一致,notes 写清这版改了什么;没有 Release 不算发完。
 
