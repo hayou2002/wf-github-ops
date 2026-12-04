@@ -50,7 +50,7 @@ metadata:
 | ③ 远端维护 | 只想收拾线上仓库 | oil-govern、beautify-github-readme、oil-tone、oil-visual；发 Release 走 REST API | 远端状态清单 |
 | ④ 正式发布 | 走分支加 PR 再合并 | git-ship 接管提交与推送 | 合并进 main |
 
-支线 ② 建库时，README 必须带一张 `assets/readme/hero.svg`；用 `beautify-github-readme` 生成，默认按 `references/hero-style.md` 的「暖纸工坊」参照，不用等用户提醒。
+支线 ② 建库时，README 必须带一张 `assets/readme/hero.svg`；用 `beautify-github-readme` 先出 2–3 个方向小样，按项目自身特征选择，不套统一模板，用户确认后再嵌入。
 
 支线里列出的技能同样按「先取舍再动手」逐条过；这次用不上，就照样跳过。
 
