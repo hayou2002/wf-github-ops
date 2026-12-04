@@ -2,7 +2,7 @@
 
 > 由 wf-maker 生成，请勿手改；要改就改 `sources.json` 后重跑 `wf.py env`。
 
-更新时间：2026-12-02
+更新时间：2026-12-04
 
 ## 技能依赖
 
@@ -16,7 +16,7 @@
 | oil-govern | 0.6.0 | 引用 | GitHub oil-oil/oil-dev-skills › skills/oil-govern | npx skills add oil-oil/oil-dev-skills --skill oil-govern |
 | oil-tone | — | 引用 | GitHub oil-oil/oil-tone › skills/oil-tone | npx skills add oil-oil/oil-tone --skill oil-tone |
 | oil-visual | — | 引用 | GitHub oil-oil/oil-visual | npx skills add oil-oil/oil-visual |
-| wf-agent-team | 0.18.1 | 引用 | GitHub hayou2002/wf-agent-team | npx skills add hayou2002/wf-agent-team |
+| wf-agent-team | 0.0.1 | 引用 | GitHub hayou2002/wf-agent-team | npx skills add hayou2002/wf-agent-team |
 
 ## 自定义配置
 

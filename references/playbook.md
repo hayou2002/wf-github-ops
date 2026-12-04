@@ -33,9 +33,10 @@
 - `NewApi管理_repo` **不是重复仓库**，它是主仓库 `NewApi管理` 的 git worktree（分支 `sync-main`），专用于推档案仓：命令是 `git push origin sync-main:main`，只挑脱敏后的改动文件，大二进制和历史目录不进档案仓。删掉它等于拆掉这条通道。
 - 档案仓 `hayou2002/newapi-manager-backup`（私有）当前与本地 `sync-main` 一致；本地 `main` 比远端多出若干提交，是「精选推送」设计的正常状态，不是漏推。
 - `NewApi管理` 里嵌着两个仓库：`new-api-src-rc50`（上游源码，无远端）和 `projects/loomy-keeper`（有远端）。提交前先确认它们是被 .gitignore 排除还是刻意保留。
-- 本机没有 `gh` 命令；凭据走 Windows 凭据管理器（不在文件里）；GitHub 账号 `hayou2002`,token 权限 `gist, repo, workflow`。
-- 凭据能取出来用:`printf 'protocol=https\nhost=github.com\n\n' | git credential fill` 返回 `password=`,拿它当 `Authorization: Bearer` 就能调 REST API——建库、改描述、加 topics、发 Release 都不必开浏览器。
-- 本机 IPv6 不可用,`curl` 一律加 `-4`,否则会卡住。token 不写进命令行参数,用 `-K -` 从标准输入喂,免得留在进程列表里。
+- 本机有 GitHub CLI（`C:\Program Files\GitHub CLI\gh.exe`），但账号没有 `read:org` 权限，`gh auth login` 会拒绝；不要反复登录。
+- 远端动作优先走 `scripts/gh_cli.py`：它把凭据管理器里的 token 临时放进子进程环境，再调用 `gh`，不打印、不进命令行。`gh` 没有对应命令或明确失败时，才用 `scripts/gh_api.py` 兜底。
+- GitHub 账号 `hayou2002`，token 权限 `gist, repo, workflow`；凭据在 Windows 凭据管理器（不在文件里）。
+- 本机 IPv6 不可用，脚本内部已走 IPv4 可用的标准库请求；不要再用 `curl -4` 拼 shell 变量。
 
 ## 取舍规则（每趟先做这一件事）
 
@@ -134,7 +135,7 @@ git -C <worktree> push origin sync-main:main   # 档案仓走 worktree 通道
 - 认证失败先看 `git remote -v` 里有没有被写进地址的 token；有就换成干净地址，别把 token 留在配置里。
 - 推送前先看这次要推的提交清单（`git log --oneline @{u}..HEAD`），确认没有夹带。
 - 必须先问用户再做的动作：强推（`--force`）、覆盖远端历史、改仓库可见性。
-- 远端结构性的动作(新建仓库、改描述与 topics、发 Release、删分支与标签)优先用 REST API 做,命令见上面的认证说明与支线 2、3。本机没有 `gh`,不要写 `gh repo create` 这类跑不了的命令。
+- 远端结构性的动作(新建仓库、改描述与 topics、发 Release、删分支与标签)优先用 `scripts/gh_cli.py` 调 `gh`,命令见支线 2、3；`gh` 明确失败时才退回 `scripts/gh_api.py`。
 - 改 README 是本地文件改动,走底座 4 提交推送,不要跑去网页上编辑。
 - 需要用户看效果、确认可见性,或 API 报 403/429 时,再开浏览器带用户一起点,不要只丢一段文字让他自己找按钮。
 
@@ -154,8 +155,8 @@ git -C <仓库> log --oneline -3 origin/main
 什么时候走:这次升了版本号,或用户要求发版。
 
 1. 确认版号与 tag 一致(`vX.Y.Z`),tag 指向刚推送的提交。
-2. 用 REST API 建 Release:`POST /repos/<owner>/<repo>/releases`,`tag_name` 与 `name` 用 `vX.Y.Z`,`body` 写这版改了什么、怎么验证。
-3. 回读 `GET /repos/<owner>/<repo>/releases/latest`,确认 tag、name 与发布时间。
+2. 建 Release:`py -3 scripts/gh_cli.py release create vX.Y.Z -R <owner>/<repo> --title vX.Y.Z --notes-file release-notes.md`,`notes` 写这版改了什么、怎么验证。
+3. 回读 `py -3 scripts/gh_cli.py release view vX.Y.Z -R <owner>/<repo>`,确认 tag、标题与发布时间。
 
 判据:Release 页面能看到这一版;没有 Release 不算发完。
 
@@ -211,21 +212,23 @@ git -C <仓库> log --oneline -3 origin/main
 
 **公开还是私有**：只给自己备份 → 私有；要给同事或客户看 → 公开，并且 LICENSE 与 README 都要有。
 
-**新建仓库(默认走 REST API)**:
+**新建仓库(默认走 gh CLI)**:
 
 ```bash
-TOKEN=$(printf 'protocol=https\nhost=github.com\n\n' | git credential fill | sed -n 's/^password=//p')
-curl -4 -sS -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
-  -d '{"name":"<仓库名>","description":"<一句话>","private":false}' \
-  https://api.github.com/user/repos
+py -3 scripts/gh_cli.py repo create "<仓库名>" --public --description "<一句话>"
+# 本地已有仓库并要直接推送时
+py -3 scripts/gh_cli.py repo create "<仓库名>" --public --source . --remote origin --push
+
+# gh 没有对应命令或明确失败时，才退回 API
+py -3 scripts/gh_api.py create-repo --name "<仓库名>" --description "<一句话>"
 ```
 
 1. 请求体里**不要**带 `auto_init`:勾了初始化 README / .gitignore / license 会让首次 `push` 被拒。
 2. 可见性按上面第 2 条选;技能与工具类仓库通常公开,只给自己备份的用 `"private": true`。
 3. 本地:`git -C <仓库> remote add origin https://github.com/<owner>/<仓库名>.git`;已有 origin 就 `git remote set-url`。
 4. `git -C <仓库> push -u origin main`。
-5. 门面顺手补齐:`description` 已在建库请求里给;topics 用 `PUT /repos/<owner>/<repo>/topics`,请求体 `{"names":[...]}`。
-6. 验证:回读 `/repos/<owner>/<repo>/git/trees/main?recursive=1`,看文件是不是都到了。
+5. 门面顺手补齐:`description` 已在建库请求里给;topics 用 `py -3 scripts/gh_cli.py repo edit <owner>/<repo> --add-topic a --add-topic b`。
+6. 验证:`py -3 scripts/gh_cli.py api repos/<owner>/<repo>/git/trees/main?recursive=1`,看文件是不是都到了。
 
 API 拿不到权限或被限流时,退回 GitHub 网站:打开 `github.com/new` 建空库(同样不勾初始化),再按上面第 3 步接本地;推完刷新仓库页面,能看到文件和提交即算通过。
 
@@ -246,20 +249,20 @@ API 拿不到权限或被限流时,退回 GitHub 网站:打开 `github.com/new` 
 
 **版本号规则**：给别人用的项目用 `v1.0.0` 这种（加功能第二位加一，修小问题第三位加一，首个版本 `v1.0.0`）；只做备份、不发功能的仓库用日期式 `v2026.11.13`。标签名和 Release 标题用同一个版本号。
 
-**发 Release(默认走 REST API)**:
+**发 Release(默认走 gh CLI)**:
 
 ```bash
-TOKEN=$(printf 'protocol=https\nhost=github.com\n\n' | git credential fill | sed -n 's/^password=//p')
-curl -4 -sS -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
-  -d '{"tag_name":"v0.1.0","name":"v0.1.0","body":"这次改了什么 / 怎么用 / 要注意什么","draft":false,"prerelease":false}' \
-  https://api.github.com/repos/<owner>/<repo>/releases
+py -3 scripts/gh_cli.py release create v0.1.0 -R <owner>/<repo> --title v0.1.0 --notes-file release-notes.md
+# 删除旧 Release 与 tag
+py -3 scripts/gh_cli.py release delete v0.0.9 -R <owner>/<repo> --yes
+py -3 scripts/gh_cli.py api -X DELETE repos/<owner>/<repo>/git/refs/tags/v0.0.9
 ```
 
 1. 版本号按上面的规则定;`tag_name` 和 `name` 用同一个。
 2. 说明写三行就够:这次改了什么、怎么用、有没有要注意的。别把 README 全文贴进去。
 3. 标签跟着 Release 一起建,不用先手动打 tag。
 4. 要挂可下载文件时先建 Release,再往 `upload_url` 传附件;不想折腾就走网站拖拽。
-5. 验证:`GET /repos/<owner>/<repo>/releases/latest`,确认版本号与说明都在。
+5. 验证:`py -3 scripts/gh_cli.py release view v0.1.0 -R <owner>/<repo>`,确认版本号与说明都在。
 
 退回网站:仓库页右侧 `Releases` → `Draft a new release`,填版本号 → `Create new tag on publish`。
 
@@ -284,6 +287,6 @@ curl -4 -sS -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github
 
 ## 下一步可以补什么
 
-- 哪天愿意装 `gh`，把「新建仓库」和「发 Release」从网页点击改成一条命令（需要用户同意装软件）。
+- `gh_cli.py` 只做透传，能力以本机 `gh` 为准；遇到 gh 没有的命令再补 `gh_api.py`。
 - 让盘点脚本顺手记住上次的仓库清单，下次只报变化。
 - 把「脱敏边界」再写成一份自动检查，推送前跑一遍。

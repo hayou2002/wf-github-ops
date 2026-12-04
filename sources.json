@@ -4,7 +4,7 @@
   "route": "本地 git 整理、传 GitHub、发 Release",
   "status": "active",
   "created": "2026-11-13",
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "sources": [
     {
       "name": "beautify-github-readme",
@@ -13,12 +13,12 @@
         "kind": "github",
         "repo": "oil-oil/beautify-github-readme",
         "subpath": "skills/beautify-github-readme",
-        "commit": "",
+        "commit": "850dbdcc643aa3dbe73184e6f5327d5390e5e91b",
         "label": "magpie 库",
         "root": "library",
         "rel": "beautify-github-readme"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "支线 ②③：仓库门面，重做首页 README 与配图",
       "digest": "sha256:6d4818ed30aa1c4bb887f5a2b23e0081bdd37471c9bbeca8ed29cc16562ba8bd",
       "files": {
@@ -43,20 +43,17 @@
         "kind": "github",
         "repo": "oil-oil/git-ship",
         "subpath": "",
-        "commit": "",
+        "commit": "acd9900cc89d17aab6e391c94166c82fc62a51ed",
         "label": "magpie 库",
         "root": "library",
         "rel": "git-ship"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "支线 ④：正式发布时接管提交与推送；会自动合并，仅用户明确要求时走",
-      "digest": "sha256:f4e174deb8cdde6dcc174a481442f0f40e6c1632d2679e025138728d68e92d86",
+      "digest": "sha256:e2d584ab3e6cd51b3626f093ad043f38446bc4e13ff690badb6d89eeb4955f31",
       "files": {
-        ".gitignore": "sha256:fa5b2d4433b835933b22140e01833a4972a0ee8532d76951286e3dd071994af0",
         "assets/readme/hero.svg": "sha256:c88cd95a3ffc32835500cb076bea2010e3c770dbc770544dc282cbca66233a50",
         "assets/readme/workflow.svg": "sha256:a3b5398ec27fb556333956504c016a2336202733f53a5cc0fc9b6aff8f8c6f51",
-        "LICENSE": "sha256:d44a3ca218007a85d3be41a0b76553d746e42336c7a63c6c6687d2619199c3c4",
-        "README.md": "sha256:fd733201d700bcb28ec3aaf61a39815acf78e50421bab2cccd0c5d4a1bec734f",
         "README.zh-CN.md": "sha256:82ae9db22e2e4e93fd583d8b956a7a7b07f3e6c85beca5dd09c6bb3b85d70405",
         "scripts/wait_and_merge.py": "sha256:19f11e6323716961687a3104677d687d450a0d6cc28f028c934c65f265f94745",
         "SKILL.md": "sha256:23a9bb0bf5b4fdf8e93c9687cb8a38d3d4dbfcd504e36503daccb6fd3d893a24",
@@ -75,7 +72,7 @@
         "root": "library",
         "rel": "oil-code-review"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "支线 2:改动里有代码、且要对外时才审,私人备份仓不用",
       "digest": "sha256:9f3c34f61dfd61e63bb6b2679bcff40299acb0847925e27a6c6a686b62b42398",
       "files": {
@@ -92,16 +89,15 @@
         "kind": "github",
         "repo": "oil-oil/oil-diff",
         "subpath": "",
-        "commit": "8f4b40c7a12098deac4d412d6d20d4ac18893300",
+        "commit": "9137a80522ce50395ff0cd9a547a8c8869e365e3",
         "label": "magpie 库",
         "root": "library",
         "rel": "oil-diff"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "底座步骤 3、4：提交前把改动做成网页，看清有没有夹带",
-      "digest": "sha256:6d62659ac0a2164c74a6ec198a64f8bb50725826e8ff711462c7c5db82cdfef2",
+      "digest": "sha256:ca583ae00d9ae846a581301bc6b8e07c0456e7a0fe46ba04ae517f550ab08170",
       "files": {
-        ".gitignore": "sha256:6ce8a728ea0a1ac62b17ce8e1721559149ed8770bbb6e5af7478a2247c492c1e",
         "assets/readme/architecture.svg": "sha256:7f9f6ee89760a4dbd70192c84580de5566e960a1f50b4bfa48cb2abc499fb802",
         "assets/readme/before-after.svg": "sha256:87f40a0dba89f4acd06d90d4e298697633bc159adb4ea792ea8511fe83f36d71",
         "assets/readme/case-diagram-routing.png": "sha256:1cd43a77f0b736a2813ad542baf128de7aaff72cec9e322ddee1f44938d07857",
@@ -117,13 +113,11 @@
         "assets/readme/workflow.svg": "sha256:08582b1ac402eb647309c2b00046c05efa07a2bd0bf9af6cf77775fbca466a74",
         "assets/report.css": "sha256:4ff4fcadc217c361269968cf28e328f973812297c15a0e3c93cf1d6baf14c51f",
         "assets/report.js": "sha256:fb9845d5ab4d1d07dc9b5fe040ec511ae67eba3808bcb880ec105e0a2dc4170a",
-        "LICENSE": "sha256:d44a3ca218007a85d3be41a0b76553d746e42336c7a63c6c6687d2619199c3c4",
-        "README.md": "sha256:6be5ca003e439048dc1d9a92cf070d7ef61318395785537cfe9581c1d4e67414",
         "references/copywriting-and-structure.md": "sha256:68210d4b6ee5d7b0243013766e108a5dc9a6964035261e4e9bc1fa8c3fa9e1c5",
         "references/visual-and-interaction.md": "sha256:4916fc051f758588859505b9e32d6a01d2c852ee8d34053625012c2b00e2be9a",
-        "scripts/collect_diff.py": "sha256:55ecf4a640470e409fb692388158fd7f98e20782edbac0365501d6accbece7df",
-        "scripts/lint_report.py": "sha256:f0ae288f64bbfd5a1240bf1174732a8eac56e2206f924cf28cd855fe0523ee85",
-        "scripts/render_report.py": "sha256:cb719865e682e1c9dd931fcd41047d859be34cb568e34ec2e6eaa915d88f9973",
+        "scripts/collect_diff.py": "sha256:b29ec42b37498a472740c9533ef49e1eda618a3b38c29d99c2295707b0ad60b8",
+        "scripts/lint_report.py": "sha256:94bcbb673d085b9b33a3dd42105b670196819d3e45fa83f8c3ece6c83c6588fd",
+        "scripts/render_report.py": "sha256:c79c6fa62378f11dbb85f839c455b2534c720d61611bff8c9ef6b56418d61516",
         "SKILL.md": "sha256:1214b3a5ebc61f8f440e28fff8e1a37da4621feca7efb87f4642e70d61d12e0e",
         "tests/test_oil_diff.py": "sha256:51ad307567dade14fd0fbefa97359cc60b37f54bdb6bb27dd815c620eab3baa3"
       }
@@ -140,7 +134,7 @@
         "root": "library",
         "rel": "oil-explore"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "底座步骤 1:只在遇到陌生大目录、要判断该不该整个传上去时用;支线 2 摸清结构",
       "digest": "sha256:296d9cad0f728fbd9af28655f7af14a64422a9bb5d49bc158a91d9d85826aae9",
       "files": {
@@ -164,7 +158,7 @@
         "root": "library",
         "rel": "oil-govern"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "支线 3:远端维护时体检分支、worktree 与过期文档",
       "digest": "sha256:ae1a7b4083f4594b1b92f80b8639fe30aee7148a48b0b38438065426da7fb229",
       "files": {
@@ -183,12 +177,12 @@
         "kind": "github",
         "repo": "oil-oil/oil-tone",
         "subpath": "skills/oil-tone",
-        "commit": "",
+        "commit": "ff2edfd4c5858bea83041bb3b23d68bec374ef31",
         "label": "magpie 库",
         "root": "library",
         "rel": "oil-tone"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "支线 ②③：仓库描述、README、Release 说明的文案口径",
       "digest": "sha256:ca2e32887a555776a9f6a950385a75d9bb8ccef9e4d5bc265c831a9d2e5dcb9b",
       "files": {
@@ -204,16 +198,15 @@
         "kind": "github",
         "repo": "oil-oil/oil-visual",
         "subpath": "",
-        "commit": "",
+        "commit": "2ddf6aa5b902b65a46ae9f9c5173c23b7a6461b6",
         "label": "magpie 库",
         "root": "library",
         "rel": "oil-visual"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "支线 ②③：首页或文档需要配图时",
-      "digest": "sha256:05e766dda21aab4ebe936768316338b41e3c989f4e02a8f24c4643b4439af77f",
+      "digest": "sha256:b38217e0a89a8769bcfac55982adaed8f2dd386012e67160f01a89939dee6b54",
       "files": {
-        ".gitignore": "sha256:53f0c100a33a56ebada040287b3d0f5dbab21c6ec6b66209fec5515c508f1144",
         "agents/openai.yaml": "sha256:a2eb83b5f14e0cec1d1f4c6c422c61c2023f48cd6cfd4560940d64d572ecde18",
         "assets/readme/hero-character.png": "sha256:b5a4cda78a10f988ecba3bcb7aabac60ed72d49a8d17589486c13cc14b37406c",
         "assets/readme/hero.svg": "sha256:4fde34e3e7521842224c87d300d8b0676b9587c7821937f765e2c4053b257513",
@@ -226,8 +219,6 @@
         "examples/pipeline-bottleneck.png": "sha256:25610cc62a3fd413bdf65534539423d8988331da2fabf42f3148c6777e920c5a",
         "examples/simplify-trim.png": "sha256:3bc10d29fb3948edc1423b74796420ccba6641d10ba4c4b93f0f71290ac92259",
         "examples/transparent-illustration.png": "sha256:b5a4cda78a10f988ecba3bcb7aabac60ed72d49a8d17589486c13cc14b37406c",
-        "LICENSE": "sha256:502de0a0920985e472ef0a28cce28725efe91b1c11a983100186058c81e6469f",
-        "README.md": "sha256:e3e25d0064864ac207509aab31d19af99bf03f0ec1ffabb5c52b9a668041e16c",
         "scripts/cutout.py": "sha256:a40eee984e6a3af5cf09ce41c93fbf3c8c7d7a7eccb695cc4a531e642055aac3",
         "SKILL.md": "sha256:a536e271aff6a2f540bc6ffe97d8815e7fab206caae6ffbc9d3c95dd07a7d709"
       }
@@ -244,30 +235,28 @@
         "root": "library",
         "rel": "wf-agent-team"
       },
-      "recorded": "2026-12-02",
+      "recorded": "2026-12-04",
       "uses": "陌生仓库盘点与公开前审查：推送和远端操作留原流程",
-      "digest": "sha256:41e720e67639faf21b45bce86db5e67c7d8168e045d373705c60862e3d00deeb",
+      "digest": "sha256:aa5862afdadef065aae33a6e9ff80c2e88f53a5727511e1552c39efa469f69cc",
       "files": {
-        ".gitignore": "sha256:e0ac0c1739ae11953937bc94422ad5a44177151b84e430eaa09d41928fd8fd9b",
         "agents/Designer.toml": "sha256:42ac664f1dcc5bcb73b4e59c2a4ada8384750085046407927dba8a1aa1717385",
         "agents/Executor.toml": "sha256:905632dbfaf3a4849ca937edd7b8f9d497bad397b321aa2575ed6805082cc489",
         "agents/ExpertAdvisor.toml": "sha256:49a0594b533bd5f457d56f9f84aac3f842d483c3df47c145afbd2411020811dd",
         "agents/Explorer.toml": "sha256:c922a99183b7b95a298b4caf82106689cf53b70d9b805701bee20d6e1fd345af",
         "agents/Reviewer.toml": "sha256:56936ec99f36873925f12247c9b159076b620e0707493c6b5ad8f1b543306e31",
         "assets/agent-dashboard.html": "sha256:147dac7c1a3471e0554b9712507137aa8f9d743546f8d478a31a630bc83a6d9a",
-        "assets/readme/hero.svg": "sha256:46ea9cf90a935465fb298ca221defb9b35f88e6bd607503150128c6f73533f08",
-        "LICENSE": "sha256:f435b27ecc295bf62191ae26ea5eeb292c7cf864a15a52406fb38ff83c4c0c22",
-        "README.md": "sha256:24430c2bf58be00a346fd16ac74e975135da8db59653010a040cc45c2e2750b8",
+        "assets/readme/hero.svg": "sha256:1cdf061fa05b420974716000f5258547226c9633d2eb7d2028ce90c95efb70ec",
         "references/backends.md": "sha256:30256a538a23cdd5dc969c43b87412ea8b6ee41f6d849ef8b02659083f690a48",
         "references/communication.md": "sha256:4b9f3f7717736959527b2b64f32fcdeb3f3312097dc4d7b9d584be5716707e6e",
+        "references/constraints.md": "sha256:228cf0cb1ea9895eb05a45f74eccb8ac1f2e5ff60aa628ad9e9d9f741f9313f2",
         "references/default-sentinel.toml.example": "sha256:efb17dab35669dfda8cdae704f790e655c93ac9bc7706a974022a87d5fab2067",
-        "references/environment.md": "sha256:3582a28400d990b74cbea695aa31e8df5069e9b716c25c096833e22c1b526bc2",
+        "references/environment.md": "sha256:d5d5f6509531652c4fe87b6726dce51225cd8f0ade3c255cac80b932a4c0ef25",
         "references/habits/README.md": "sha256:2bd7e45e46fdeb70140cbd3cb4a4a2a17e631f20d1e375c29b53d4dd0b117810",
         "references/habits/teams.local.json": "sha256:1120fd81b3d1cfc4ce7137a931b1531e19fcb58a1904266762658baed67b70ff",
         "references/habits.md": "sha256:254d884dd0411d29f0d92e5d5ee2130c71cb07c2359b4e67ea02d5c30600c6f1",
         "references/kimi-mcp.md": "sha256:bb06d24a08ffca3f086e0a0dccf243f23e5f06eebd23a5104c734069ba0a6aa2",
         "references/model-evidence.md": "sha256:04a4bdc3e29b8bd1a8b125840bb0c59d34732a15fe1105ebe8687f0eb587abc2",
-        "references/playbook.md": "sha256:e6d51defb4969d3636acafd237bfb9646cf91ab9f2f77ae328b5aa41ae56777c",
+        "references/playbook.md": "sha256:619161e4a40d7450fcad3d9a6aef7599f0f4d2b1c59770672b1ab9568bb579e3",
         "references/project-management.md": "sha256:1f83a65762a5acacba0782dd9b29ac4855a1cb7299f5d3fdab48487622d2d133",
         "references/roles.md": "sha256:0d199a2b3fefe1f29a484dc3b3bfb5f9791cb7918a2408559cadb741f6220425",
         "references/setup.md": "sha256:c2cf8fd8fad8a24780aadce8b8602c7332b533fd27a02b9792402c1b193d8f10",
@@ -282,14 +271,13 @@
         "scripts/ensure_kimi_mcp.py": "sha256:9738f92a59e91cb26827f2e40f5beeca73295a965d07c57e219f43a019f5409f",
         "scripts/preflight.py": "sha256:6444dcd7c31ac063e9c1f69fd47022e5d74f97ea975132ddbb2076adbc946b43",
         "scripts/team_tools.py": "sha256:2bc1fda3cf676ecb6865e873fddec42abacddda14c5e16fb70e2c508ca6e0f10",
-        "SKILL.md": "sha256:422ec77effdb3bbc0982c9e141c506dd739d5d4a4042c64870a61b30b8c6125d",
-        "sources.json": "sha256:eb44555ff96f44954c86b2675c8c99743114b8bbb7f2baf35bacba682be386ac",
+        "SKILL.md": "sha256:4e43b1fb36cfb90370f1d2e93d6bc4abec19d92c9484eb2b0f0d10b04d91a1dd",
         "tests/test_ensure_kimi_mcp.py": "sha256:36d26349dd83024d322d50fd4674f36a44dfd74a56559cfa2de7195f0e47e183",
         "tests/test_team_tools.py": "sha256:82a722e887b4a86346d571a2ada5ce0e1dc7b0c138d4d95a8a47e2d3e71a3e55"
       }
     }
   ],
-  "env_digest": "42d91c343a0534e9bfb8b2417b221ee5580af295e240cb4cdcb3afe4421f6176",
+  "env_digest": "bb3734befb82c44b06a501650227d83111cef56ba36a7fa5453567b42c9d162d",
   "scripts": [
     {
       "name": "repo_scan",
@@ -300,6 +288,52 @@
       "test": "",
       "target": "",
       "last_verified": "2026-11-14"
+    },
+    {
+      "name": "gh_api",
+      "purpose": "GitHub REST 调用：建库、topics、Release 与任意路径回读，token 不进命令行",
+      "kind": "adapter",
+      "lang": "python",
+      "entry": "scripts/gh_api.py",
+      "test": "",
+      "target": "github",
+      "last_verified": "2026-12-04"
+    },
+    {
+      "name": "gh_cli",
+      "purpose": "优先用 gh CLI 执行 GitHub 操作，token 从凭据管理器临时注入",
+      "kind": "adapter",
+      "lang": "python",
+      "entry": "scripts/gh_cli.py",
+      "test": "",
+      "target": "github",
+      "last_verified": "2026-12-04",
+      "contract": "legacy"
     }
-  ]
+  ],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "version": "0.3.2",
+      "reason": "远端动作改为 gh_api.py，补约束、文件治理与维护入口；修掉 PowerShell 下不可用的 token 拼接"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "0.3.2",
+      "reason": "审阅盖章：2026-12-04 复核：gh_api.py 实测 get /user 通过，建库/topics 预演通过；新增约束、文件治理与维护入口。真实推送未在本轮执行"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "0.0.1",
+      "reason": "版本体系统一重置：所有工作流从 0.0.1 起算"
+    },
+    {
+      "date": "2026-12-04",
+      "version": "0.0.1",
+      "reason": "审阅盖章：2026-12-04 版本体系统一重置为 0.0.1；内容审阅沿用本轮结论"
+    }
+  ],
+  "schema": 2,
+  "maker": "0.0.1",
+  "reviewed": "2026-12-04"
 }
