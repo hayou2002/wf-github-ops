@@ -3,7 +3,7 @@ name: wf-github-ops
 description: "本地 Git 整理与 GitHub 上传,先走这条:盘点 → 定范围 → 体检 → 提交 → 推送 → 回读验证,再收拾远端描述、README 与 Release。触发场景:用户说「整理一下本地的 git」「把这些改动传到 GitHub」「把某个目录建成仓库传上去」「发个 Release」,或第一次把项目放上 GitHub。不用于只想看改动讲了什么、单纯改代码;要走分支加 PR 的正式发布交给 git-ship。"
 license: MIT
 metadata:
-  version: "0.0.1"
+  version: "0.0.2"
 ---
 
 # 本地 Git 整理与 GitHub 上传
@@ -50,7 +50,7 @@ metadata:
 | ③ 远端维护 | 只想收拾线上仓库 | oil-govern、beautify-github-readme、oil-tone、oil-visual；发 Release 走 REST API | 远端状态清单 |
 | ④ 正式发布 | 走分支加 PR 再合并 | git-ship 接管提交与推送 | 合并进 main |
 
-支线 ② 建库时，README 必须带一张 `assets/readme/hero.svg`；用 `beautify-github-readme` 先出 2–3 个方向小样，按项目自身特征选择，不套统一模板，用户确认后再嵌入。
+支线 ② 建库时，README 必须带一张 `assets/readme/hero.svg`；用 `beautify-github-readme` 先出 2–3 个方向小样，按项目自身特征选择，不套统一模板，用户确认后再嵌入。生产与验收按 C5–C6，完整流程见 [hero.md](references/hero.md)。
 
 支线里列出的技能同样按「先取舍再动手」逐条过；这次用不上，就照样跳过。
 
@@ -60,10 +60,13 @@ metadata:
 
 ## 重点强调与约束
 
-- C1 凭据不进版本库：`.env`、token、私钥、凭据文件一律不提交；命中就停下处理。
+- C1 凭据与示例都不外泄：`.env`、token、私钥、凭据文件一律不提交；hero、README、截图示例不出现真实姓名、私聊原文、本机路径，用中性占位。
 - C2 破坏性远端操作先确认：强推、覆盖历史、改可见性、删分支或标签，先说明影响与回滚。
 - C3 推送后必须回读：`push` 没报错不算完成，要看到远端提交、文件或 Release 真的在。
 - C4 先用 `gh`，失败再退回 API：远端动作优先 `scripts/gh_cli.py`；`gh` 没有对应命令或明确失败时，才用 `scripts/gh_api.py` 兜底。
+- C5 hero 先出方向再嵌入：先出 2–3 个方向小样，用户确认后再放进 `assets/readme/hero.svg`；不许直接拿卡片封面或统一模板顶替。
+- C6 hero 四角必须完全透明：外层背景给 `rx`，所有装饰包进同一 `clipPath`；四角 alpha 必须为 0，不能有半透明补丁或直角。先跑 `scripts/check_hero_svg.py`，再逐角看 alpha。
+- C7 版本与 Release 同步：改 manifest、删入口、改功能必须 bump 版本并更新 Release；推送失败先走代理重试，不静默跳过。
 
 完整字段与执行证据见 [constraints.md](references/constraints.md)。
 

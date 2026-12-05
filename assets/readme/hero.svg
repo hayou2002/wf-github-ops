@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">wf-github-ops 工作流示意</title>
   <desc id="hero-desc">本机仓库经盘点与体检后推送,GitHub 远端回读核对后才算传完。</desc>
+  <defs>
+    <clipPath id="hero-clip">
+      <rect width="1200" height="340" rx="24"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#hero-clip)">
   <rect width="1200" height="340" rx="24" fill="#F7F9FD"/>
   <rect x="1" y="1" width="1198" height="338" rx="23" fill="none" stroke="#DCE5F5"/>
   <rect x="72" y="56" width="196" height="30" rx="15" fill="#E3ECFC"/>
@@ -32,5 +38,6 @@
     <text x="920" y="228" font-size="18" fill="#1E9E6A">✓ 已回读核对</text>
 
     <text x="632" y="284" font-size="18" fill="#8A99B4">盘点 → 定范围 → 体检 → 提交 → 推送 → 验证</text>
+  </g>
   </g>
 </svg>

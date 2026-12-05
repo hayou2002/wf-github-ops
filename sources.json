@@ -309,6 +309,16 @@
       "target": "github",
       "last_verified": "2026-12-04",
       "contract": "legacy"
+    },
+    {
+      "name": "check_hero_svg",
+      "purpose": "检查 README hero 的 clipPath、背景圆角与圆角外绘制",
+      "kind": "detector",
+      "lang": "python",
+      "entry": "scripts/check_hero_svg.py",
+      "test": "",
+      "target": "",
+      "last_verified": "2026-12-06"
     }
   ],
   "history": [
@@ -331,6 +341,11 @@
       "date": "2026-12-04",
       "version": "0.0.1",
       "reason": "审阅盖章：2026-12-04 版本体系统一重置为 0.0.1；内容审阅沿用本轮结论"
+    },
+    {
+      "date": "2026-12-06",
+      "version": "0.0.2",
+      "reason": "hero 生产收口：方向小样、圆角 clipPath、四角 alpha 验收与检查脚本"
     }
   ],
   "schema": 2,

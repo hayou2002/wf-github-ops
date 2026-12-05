@@ -1,6 +1,6 @@
 # wf-github-ops
 
-> 当前版本：`0.0.1`（2026-12-04）
+> 当前版本：`0.0.2`（2026-12-06）
 
 ![wf-github-ops 工作流示意:本机仓库经体检后推送,再回读远端确认](assets/readme/hero.svg)
 
@@ -32,11 +32,18 @@
 ```bash
 py -3 scripts/repo_scan.py inventory <目录>   # 盘本机仓库:分支、未提交、未推送、worktree
 py -3 scripts/repo_scan.py audit <目录>       # 体检:凭据文件、超大文件、内容里的密钥与本机路径
+py -3 scripts/check_hero_svg.py <hero.svg>    # hero 圆角与裁切结构检查
 ```
 
 `audit` 退出码 1（命中）说明有该拦的东西被跟踪了,先处理再提交;退出码 2（跑不动）就先 `git init`。
 
 远端的事不用开浏览器:新建仓库、改描述、发 Release 都走 REST API,命令给全在 playbook 的支线里。
+
+## README hero
+
+新建仓库默认带 `assets/readme/hero.svg`。先出 2–3 个方向小样，用户确认后再做；
+圆角用外层 `rx` + `clipPath` 裁住所有装饰，四角 alpha 必须为 0。
+结构检查：`py -3 scripts/check_hero_svg.py assets/readme/hero.svg`。
 
 ## 安装
 
