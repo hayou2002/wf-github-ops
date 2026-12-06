@@ -4,7 +4,7 @@
   "route": "本地 git 整理、传 GitHub、发 Release",
   "status": "active",
   "created": "2026-11-13",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "sources": [
     {
       "name": "beautify-github-readme",
@@ -70,7 +70,8 @@
         "commit": "",
         "label": "magpie 库",
         "root": "library",
-        "rel": "oil-code-review"
+        "rel": "oil-code-review",
+        "version": "0.4.1"
       },
       "recorded": "2026-12-04",
       "uses": "支线 2:改动里有代码、且要对外时才审,私人备份仓不用",
@@ -156,7 +157,8 @@
         "commit": "",
         "label": "magpie 库",
         "root": "library",
-        "rel": "oil-govern"
+        "rel": "oil-govern",
+        "version": "0.6.0"
       },
       "recorded": "2026-12-04",
       "uses": "支线 3:远端维护时体检分支、worktree 与过期文档",
@@ -233,7 +235,8 @@
         "commit": "",
         "label": "magpie 库",
         "root": "library",
-        "rel": "wf-agent-team"
+        "rel": "wf-agent-team",
+        "version": "0.0.1"
       },
       "recorded": "2026-12-04",
       "uses": "陌生仓库盘点与公开前审查：推送和远端操作留原流程",
@@ -277,7 +280,7 @@
       }
     }
   ],
-  "env_digest": "bb3734befb82c44b06a501650227d83111cef56ba36a7fa5453567b42c9d162d",
+  "env_digest": "49bb94243d88e9c54912ac56cd299439601d99cf30558f80346c62dfc3ef4f84",
   "scripts": [
     {
       "name": "repo_scan",
@@ -316,6 +319,16 @@
       "kind": "detector",
       "lang": "python",
       "entry": "scripts/check_hero_svg.py",
+      "test": "",
+      "target": "",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "name": "check_deps",
+      "purpose": "开工前检查技能路径、系统依赖和来源完整性；可随工作流分发",
+      "kind": "detector",
+      "lang": "python",
+      "entry": "scripts/check_deps.py",
       "test": "",
       "target": "",
       "last_verified": "2026-12-06"
