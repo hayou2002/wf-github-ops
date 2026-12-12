@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """本地仓库盘点与上传前体检。只用 Python 3 标准库，不联网。
 
-退出码：0（通过）/ 1（命中：凭据类文件被跟踪）/ 2（跑不动：目录不是 git 仓库根、或目录不存在）。
-最后验证：2026-11-14，inventory 与 audit（含非 git 目录）实测。
+退出码：0（通过）/ 1（命中：凭据类文件被跟踪，或有超过 100 MB 的已跟踪文件）/ 2（跑不动：目录不是 git 仓库根、或目录不存在）。
+最后验证：2026-12-12，inventory 与 audit（含非 git 目录）实测。
 """
 
 from __future__ import annotations
@@ -18,6 +18,8 @@ from pathlib import Path
 SKIP_DIRS = {".git", ".hg", ".svn", "node_modules", "__pycache__", ".venv", "dist", ".idea"}
 MAX_DEPTH = 3
 BIG_FILE_BYTES = 5 * 1024 * 1024
+GITHUB_WARN_BYTES = 50 * 1024 * 1024
+GITHUB_BLOCK_BYTES = 100 * 1024 * 1024
 SCAN_MAX_BYTES = 256 * 1024
 
 CREDENTIAL_FILES = {
@@ -119,8 +121,14 @@ def describe(repo: Path) -> dict:
     info["branch"] = branch if code == 0 else "?"
     code, status = run_git(repo, "status", "--porcelain")
     info["dirty"] = len(status.splitlines()) if code == 0 and status else 0
+    code, upstream = run_git(repo, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
+    info["upstream"] = upstream if code == 0 else ""
     code, ahead = run_git(repo, "rev-list", "--count", "@{u}..HEAD")
     info["ahead"] = int(ahead) if code == 0 and ahead.isdigit() else -1
+    code, behind = run_git(repo, "rev-list", "--count", "HEAD..@{u}")
+    info["behind"] = int(behind) if code == 0 and behind.isdigit() else -1
+    code, stash = run_git(repo, "stash", "list")
+    info["stash"] = len([line for line in stash.splitlines() if line.strip()]) if code == 0 else 0
     code, last = run_git(repo, "log", "-1", "--format=%ad %s", "--date=short")
     info["last"] = last if code == 0 else ""
     return info
@@ -150,9 +158,19 @@ def cmd_inventory(args) -> int:
         kind = "worktree" if row["worktree"] else "仓库"
         if row["nested"]:
             kind += "/嵌套"
-        ahead = "未推送未知" if row["ahead"] < 0 else f"未推送 {row['ahead']}"
-        print(f"{row['path']:<{width}}  {kind:<8} {row['branch']:<12} 未提交 {row['dirty']:<3} {ahead}")
-        print(f"{'':<{width}}  远端 {row['remote'] or '（没有远端）'}")
+        if row["ahead"] < 0 or row["behind"] < 0:
+            sync = "无 upstream"
+        elif row["ahead"] and row["behind"]:
+            sync = f"分叉 本地{row['ahead']}/远端{row['behind']}"
+        elif row["ahead"]:
+            sync = f"未推送 {row['ahead']}"
+        elif row["behind"]:
+            sync = f"落后 {row['behind']}"
+        else:
+            sync = "已同步"
+        stash = f"  stash {row['stash']}" if row["stash"] else ""
+        print(f"{row['path']:<{width}}  {kind:<8} {row['branch']:<12} 未提交 {row['dirty']:<3} {sync}{stash}")
+        print(f"{'':<{width}}  远端 {row['remote'] or '（没有远端）'}  跟踪 {row['upstream'] or '无'}")
         if row["last"]:
             print(f"{'':<{width}}  最近 {row['last']}")
     duplicates: dict[str, list[str]] = {}
@@ -239,21 +257,32 @@ def cmd_audit(args) -> int:
         hits = scan_content(repo, rel)
         if hits:
             content_hits[rel] = hits
+    github_warn = [(rel, size) for rel, size in big if GITHUB_WARN_BYTES < size <= GITHUB_BLOCK_BYTES]
+    github_block = [(rel, size) for rel, size in big if size > GITHUB_BLOCK_BYTES]
+    has_env_example = any(
+        Path(rel).name.lower() in {".env.example", ".env.sample", ".env.template"}
+        for rel in files
+    )
     report = {
         "repo": str(repo),
         "tracked_files": len(files),
         "has_gitignore": (repo / ".gitignore").is_file(),
         "has_readme": any(rel.lower().startswith("readme") for rel in files),
         "has_license": any(Path(rel).name.lower().startswith("license") for rel in files),
+        "has_env_example": has_env_example,
         "credentials": credentials,
         "big_files": big,
+        "github_warn": github_warn,
+        "github_block": github_block,
         "content_hits": content_hits,
     }
+    must_fix = bool(credentials or github_block)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
-        return 1 if credentials else 0
+        return 1 if must_fix else 0
     print(f"{repo}")
     print(f"  已跟踪文件 {len(files)} 个；.gitignore {'有' if report['has_gitignore'] else '没有'}"
+          f"；.env.example {'有' if report['has_env_example'] else '没有'}"
           f"；README {'有' if report['has_readme'] else '没有'}"
           f"；LICENSE {'有' if report['has_license'] else '没有'}")
     if credentials:
@@ -262,8 +291,16 @@ def cmd_audit(args) -> int:
             print(f"    {rel}")
     else:
         print("  凭据类文件：没有")
+    if github_block:
+        print("  [必须处理] 这些文件超过 100 MB，GitHub 会拒绝：")
+        for rel, size in sorted(github_block, key=lambda item: -item[1]):
+            print(f"    {size / (1024 * 1024):.1f} MB  {rel}")
+    if github_warn:
+        print("  [要看一眼] 这些文件超过 50 MB，考虑 Git LFS 或外部存储：")
+        for rel, size in sorted(github_warn, key=lambda item: -item[1]):
+            print(f"    {size / (1024 * 1024):.1f} MB  {rel}")
     if big:
-        print(f"  [要看一眼] 超过 {BIG_FILE_BYTES // (1024 * 1024)} MB 的已跟踪文件：")
+        print(f"  [清单] 超过 {BIG_FILE_BYTES // (1024 * 1024)} MB 的已跟踪文件：")
         for rel, size in sorted(big, key=lambda item: -item[1]):
             print(f"    {size / (1024 * 1024):.1f} MB  {rel}")
     if content_hits:
@@ -274,11 +311,11 @@ def cmd_audit(args) -> int:
             print(f"    还有 {len(content_hits) - 20} 个文件，加 --json 看全")
     else:
         print("  文件内容：没有扫到疑似密钥或个人目录")
-    if credentials:
-        print("结论：命中（退出码 1：先处理上面的凭据文件再提交）")
+    if must_fix:
+        print("结论：命中（退出码 1：先处理上面的凭据文件或超大文件再提交）")
     else:
         print("结论：通过（退出码 0：可以进入提交环节）")
-    return 1 if credentials else 0
+    return 1 if must_fix else 0
 
 
 def build_parser() -> argparse.ArgumentParser:

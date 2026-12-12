@@ -5,9 +5,11 @@
 ## 目录
 
 - 名词速查（不懂就看这里）
-- 实际情况（摸底记录）
+- 现场情况
 - 取舍规则（每趟先做这一件事）
 - 底座（默认全走，按支线裁剪）：盘点 · 定范围与通道 · 上传前体检 · 整理与提交 · 推送 · 验证与记录
+- 发版（Release，支线 ③/④ 共用）
+- 日常同步、暂存与回滚
 - 支线 ① 备份上传
 - 支线 ② 首次建库或公开
 - 支线 ③ 远端维护
@@ -17,30 +19,22 @@
 ## 名词速查（不懂就看这里）
 
 - 仓库（repo）：一个项目的档案柜，装着文件和全部历史。
-- 副本 / worktree：同一个仓库的另一个工作目录，共享同一份历史。`NewApi管理_repo` 就是这种，不是重复仓库。
+- 副本 / worktree：同一个仓库的另一个工作目录，共享同一份历史；不是重复仓库，也不是可以直接删的备份。
 - 提交（commit）：把这次的改动打包记一笔，附一句说明。
 - 推送（push）：把本地记好的提交送到 GitHub。
 - 分支（branch）：同一条线上的平行版本，`main` 是主线。
 - 标签（tag）：给某一次提交起个好记的名字，比如 `v1.0`。
 - 发布（Release）：在 GitHub 上把一个版本公开出来，写说明、放可下载的文件，一般挂在一个标签上。你要的就是这个。
 - 问题（issue）：仓库里的留言板，记待办、报问题。这条流程里不做。
-- PR（Pull Request）：把一份改动交出去给人看，通过后才并进主线。这条流程里不做；你明确要走正式发布时，由 git-ship 自己处理。
+- PR（Pull Request）：把一份改动交出去给人看，通过后才并进主线。完整创建与合并交给 git-ship；本流程只做 PR 前后的同步与回读。
 - 脱敏：把不该公开的内容（服务器地址、账号、客户名、本机目录）改掉或删掉再上传。
 
-## 实际情况（2026-11-13 摸底，只在需要时复看）
+## 现场情况
 
-- `D:\AI` 下 10 个仓库：三个有远端（`NewApi管理`、`bds-addon-hanhua`、`loomy-keeper`，另有上游克隆 `codex-host-inspect`），其余是本机目录。
-- `NewApi管理_repo` **不是重复仓库**，它是主仓库 `NewApi管理` 的 git worktree（分支 `sync-main`），专用于推档案仓：命令是 `git push origin sync-main:main`，只挑脱敏后的改动文件，大二进制和历史目录不进档案仓。删掉它等于拆掉这条通道。
-- 档案仓 `hayou2002/newapi-manager-backup`（私有）当前与本地 `sync-main` 一致；本地 `main` 比远端多出若干提交，是「精选推送」设计的正常状态，不是漏推。
-- `NewApi管理` 里嵌着两个仓库：`new-api-src-rc50`（上游源码，无远端）和 `projects/loomy-keeper`（有远端）。提交前先确认它们是被 .gitignore 排除还是刻意保留。
-- 本机有 GitHub CLI（`C:\Program Files\GitHub CLI\gh.exe`），但账号没有 `read:org` 权限，`gh auth login` 会拒绝；不要反复登录。
-- 远端动作优先走 `scripts/gh_cli.py`：它把凭据管理器里的 token 临时放进子进程环境，再调用 `gh`，不打印、不进命令行。`gh` 没有对应命令或明确失败时，才用 `scripts/gh_api.py` 兜底。
-- GitHub 账号 `hayou2002`，token 权限 `gist, repo, workflow`；凭据在 Windows 凭据管理器（不在文件里）。
-- 本机 IPv6 不可用，脚本内部已走 IPv4 可用的标准库请求；不要再用 `curl -4` 拼 shell 变量。
-
+不把某一台机器的仓库清单写死在本文件里。每次先跑 `repo_scan.py inventory` 读取远端、分支、未提交/未推送、落后/分叉、stash 和 worktree；个人仓库名、账号和路径只留在本地记录，不进公开工作流。
 ## 取舍规则（每趟先做这一件事）
 
-不把这套流程和八个技能整包带上。每趟动手前：
+不把这套流程和六个按需技能整包带上。每趟动手前：
 
 1. 定支线：备份上传、首次公开、远端维护、正式发布，还是只走底座。
 2. 逐条过技能，判「这次用得上吗」。用不上就不读、不写进本次记录，也不要为了走全流程硬凑。
@@ -52,22 +46,20 @@
 | --- | --- | --- |
 | oil-explore | 目录陌生，或要判断一堆东西该不该整个传上去 | 这个仓库你天天在改，结构早就清楚 |
 | oil-diff | 提交前想看清这轮到底改了什么、有没有夹带 | 改动很小，或你只想直接推 |
-| oil-code-review | 这次改动里有代码，且要公开或用在对外的仓库 | 只改文档、只改配置、私人备份仓 |
 | oil-govern | 远端维护：分支、worktree、过期文档要体检 | 平时的一次上传 |
 | git-ship | 你明确要走分支加 PR 再合并 | 默认的直推 main |
 | beautify-github-readme | 仓库要见人，首页需要重做 | 私人备份仓、还没定型的仓库 |
 | oil-tone | 要写对外文案：仓库描述、README、Release 说明 | 只推代码、没有对外文字 |
-| oil-visual | 首页或文档需要配图 | 不需要配图时一律不用 |
 
 ## 底座（默认全走，按支线裁剪）
 
 ### 步骤 1 · 盘点本机仓库
 
 ```bash
-py -3 <技能目录>/scripts/repo_scan.py inventory "D:\AI"
+py -3 <技能目录>/scripts/repo_scan.py inventory "<要盘的目录>"
 ```
 
-判据：每个仓库都要看清远端、当前分支、未提交数、未推送数、是 worktree 还是普通目录、有没有套在别的仓库里。
+判据：每个仓库都要看清远端、当前分支、未提交数、未推送数、落后/分叉、stash、是 worktree 还是普通目录、有没有套在别的仓库里。
 
 - 「未推送」数字大不等于出问题：档案仓只收精选内容，本地比远端多是设计如此。看到同远端出现多处，先跑 `git -C <路径> worktree list` 确认关系。
 - 产出：仓库清单。用户不追问就不留成文件，说清结论即可。
@@ -82,12 +74,12 @@ git -C <仓库> ls-remote --heads origin
 
 判据：同一个远端只留一个正本，worktree 保留不动；嵌套仓库决定是排除还是保留；这次要传的内容范围说清楚再动手。
 
-**这份仓库的脱敏边界**（档案仓 `newapi-manager-backup`，私有）：
+**通用脱敏边界**：
 
 - 能进：脱敏后的文档、配置模板、脚本、索引。
 - 不能进：任何凭据（token、口令、`.env`）、含本机绝对目录或服务器地址与账号的文件、大二进制、历史归档目录与会话散件 zip。
 - 判定：跑步骤 3 的 `audit`，凡命中「含具体用户目录」「含根目录路径」「疑似密钥」的文件，要么改写要么不入库。
-- 推送方式：在 worktree 里 `git push origin sync-main:main`，只挑改动到的文件。
+- 特殊通道（如精选档案仓）只在本地记录，不写进通用流程。
 
 ### 步骤 3 · 上传前体检
 
@@ -99,8 +91,9 @@ py -3 <技能目录>/scripts/repo_scan.py audit <仓库路径>
 
 | 命中 | 判据 | 怎么办 |
 | --- | --- | --- |
-| 凭据类文件被跟踪 | 必须为 0，退出码为 1 就是有 | 先从版本库移除并写进 `.gitignore`，再提交 |
-| 超过 5 MB 的已跟踪文件 | 逐个确认 | 私人备份仓可接受；对外仓库考虑移出或改用外部存放 |
+| 凭据类文件被跟踪 | 必须为 0，退出码为 1 就是有 | 先轮换密钥，再从版本库移除并写进 `.gitignore`，补 `.env.example` |
+| 超过 100 MB 的已跟踪文件 | GitHub 会拒绝 | 移出、Git LFS 或外部存储 |
+| 超过 5 MB 的已跟踪文件 | 逐个确认 | 50 MB 以上考虑 LFS；对外仓库尽量移出 |
 | 内容命中密钥或个人目录 | 私人备份仓可接受，对外仓库必须改 | 改写口径或排除该文件 |
 | README | 必须有 | 没有就补一个能说清用途的 |
 | LICENSE | 对外仓库建议有 | 私人备份仓可跳过 |
@@ -124,9 +117,10 @@ git -C <仓库> commit -m "<做了什么 + 为什么>"
 ### 步骤 5 · 推送
 
 ```bash
-git -C <仓库> pull --ff-only           # 远端有新提交时先同步
-git -C <仓库> push origin main         # 普通仓库
-git -C <worktree> push origin sync-main:main   # 档案仓走 worktree 通道
+git -C <仓库> fetch origin
+git -C <仓库> status -sb
+git -C <仓库> pull --ff-only
+git -C <仓库> push origin main
 ```
 
 判据与处理：
@@ -146,19 +140,33 @@ git -C <仓库> fetch origin
 git -C <仓库> log --oneline -3 origin/main
 ```
 
-判据：远端确实有你刚推的提交；需要时打开仓库页面看文件和分支。推完必须回头看一次，`push` 没报错不等于远端就是想要的样子。
+判据：远端确实有你刚推的提交；绑定了 CI/部署就看 Checks/Deployment；PR 在云端合并后，本地 `main` 必须 `pull`。推完必须回头看一次，`push` 没报错不等于远端就是想要的样子。
 
 记录：这次踩到的坑写进 `habits.md`；留下的待办告诉用户。
 
-### 步骤 7 · 同步 Release
+## 发版（Release，支线 ③/④ 共用）
 
 什么时候走:这次升了版本号,或用户要求发版。
 
-1. 确认版号与 tag 一致(`vX.Y.Z`),tag 指向刚推送的提交。
-2. 建 Release:`py -3 scripts/gh_cli.py release create vX.Y.Z -R <owner>/<repo> --title vX.Y.Z --notes-file release-notes.md`,`notes` 写这版改了什么、怎么验证。
-3. 回读 `py -3 scripts/gh_cli.py release view vX.Y.Z -R <owner>/<repo>`,确认 tag、标题与发布时间。
+1. 从干净的主分支开始，本地测试和构建通过；版本号、CHANGELOG 或 Release notes 同步。
+2. 打 `vX.Y.Z` tag，确认它指向刚验证过的提交。
+3. 先构建安装包/附件，算出大小和哈希，准备上传。
+4. 建草稿 Release:`py -3 scripts/gh_cli.py release create vX.Y.Z -R <owner>/<repo> --draft --title vX.Y.Z --notes-file release-notes.md`，说明写这版改了什么、怎么验证。
+5. 上传附件并核对大小、哈希和可下载性；确认无误后再发布。草稿阶段不要更新自动更新配置。
+6. 发布后再更新版本检测/自动更新配置；先备份上一版，缓存时间设短。严重问题先回退上一版。
+7. 回读 `py -3 scripts/gh_cli.py release view vX.Y.Z -R <owner>/<repo>`，确认 tag、标题、说明、附件和 latest 标记。
 
-判据:Release 页面能看到这一版;没有 Release 不算发完。
+判据:Release 页面能看到这一版，附件能下载，tag 指向正确提交;没有 Release 不算发完。
+
+## 日常同步、暂存与回滚
+
+日常操作不另起支线，按 [daily-git.md](daily-git.md) 走：
+
+- 先 `git status -sb` 和 `repo_scan.py inventory`，分清未提交、未推送、落后、分叉和 stash；分叉先看两边提交，不直接强推。
+- 改到一半要切分支用 `git stash push -u -m "wip: ..."`；恢复后确认无误再 drop。
+- 未推送的提交用 `reset` 撤回；已推送的用 `revert` 生成反向提交，不在共享分支强推。
+- 云端合并 PR 后本地 `main` 必须 `pull --ff-only`；worktree 建好后补 `.env` 和依赖，合并完及时移除。
+- 密钥已推上去先轮换，再 `git rm --cached` 并补 `.gitignore`；历史改写单独确认。
 
 ## README 与 SVG 门面(支线 ②/③ 共用)
 
@@ -200,7 +208,7 @@ hero 的 3 个方向、圆角裁切与四角透明验收见 [hero.md](hero.md)�
 
 用到：`oil-diff`（改动不小、想一次看清时）。
 
-不用：门面三个、`oil-code-review`、`oil-govern`、`git-ship`。
+不用：门面技能、`oil-govern`、`git-ship`。
 
 产出：远端已同步，并告诉用户推了哪些提交。
 
@@ -208,7 +216,7 @@ hero 的 3 个方向、圆角裁切与四角透明验收见 [hero.md](hero.md)�
 
 什么时候走：一个本地目录第一次放上 GitHub，或者要把私人项目变成能见人的项目。
 
-顺序：底座 1 → 2 → 整理（`oil-explore` 摸清结构 → 有代码时 `oil-code-review` 审一遍 → 门面：`beautify-github-readme` 做首页、`oil-tone` 定文案、`oil-visual` 配图）→ 底座 3 → 4 → 5（建库）→ 6。
+顺序：底座 1 → 2 → 公开自检（`oil-explore` 摸清结构；清掉调试输出、测试账号、本机路径和真实密钥；补 `.env.example`）→ 门面（`beautify-github-readme` 做首页、`oil-tone` 定文案）→ 底座 3 → 4 → 5（建库）→ 6。
 
 **公开前必须处理**：内部服务器地址与端口、账号与口令、客户或平台名、本机绝对目录、内部工具名。拿不准的先问用户，不要自己决定。
 
@@ -243,11 +251,11 @@ API 拿不到权限或被限流时,退回 GitHub 网站:打开 `github.com/new` 
 
 什么时候走：不改代码，只想收拾线上仓库。
 
-顺序：`oil-govern` 体检分支、worktree 与过期文档 → 需要时 `beautify-github-readme` + `oil-tone` + `oil-visual` 更新门面 → 发 Release → 底座 6 验证。
+顺序：`oil-govern` 体检分支、worktree 与过期文档 → 需要时 `beautify-github-readme` + `oil-tone` 更新门面 → 发 Release → 底座 6 验证。
 
-只做三件事：仓库描述与 README、分支清理、发 Release。Issue 和 PR 不做。
+只做三件事：仓库描述与 README、分支清理、发 Release。Issue 不做；PR 的创建与合并交给 git-ship。
 
-清理分支前先确认它已经合并进主线（`git branch --merged main`）；删远端分支与标签走 REST API，执行前必须先问用户。
+清理分支前先 `git fetch --prune`，确认它已经合并进主线（`git branch --merged main`）；删远端分支与标签走 `gh` 或 REST API，执行前必须先问用户。
 
 **版本号规则**：给别人用的项目用 `v1.0.0` 这种（加功能第二位加一，修小问题第三位加一，首个版本 `v1.0.0`）；只做备份、不发功能的仓库用日期式 `v2026.11.13`。标签名和 Release 标题用同一个版本号。
 
@@ -280,15 +288,11 @@ py -3 scripts/gh_cli.py api -X DELETE repos/<owner>/<repo>/git/refs/tags/v0.0.9
 
 用到：`git-ship`。
 
-不用：其余技能，只有需要改文档时才用门面三个。
+不用：其余技能，只有需要改文档时才用门面技能。
 
 提醒：`git-ship` 一调用就是全流程授权（会自动合并到 main），只在用户明确要求正式发布时才走这条。
 
-判据：PR 状态为 `MERGED`，远端头分支已清理，本地 `main` 已同步；不是「已创建」或「已开启自动合并」。
+判据：Checks 通过，PR 状态为 `MERGED`，远端头分支已清理，本地 `main` 已 `pull`；不是「已创建」或「已开启自动合并」。
 停点：调用 `git-ship` 前必须由用户明确表达完整发布意图；只提 PR 或只推送不走这条。
 
-## 下一步可以补什么
-
-- `gh_cli.py` 只做透传，能力以本机 `gh` 为准；遇到 gh 没有的命令再补 `gh_api.py`。
-- 让盘点脚本顺手记住上次的仓库清单，下次只报变化。
-- 把「脱敏边界」再写成一份自动检查，推送前跑一遍。
+后续可补：把「公开自检」做成自动检查（调试输出、测试账号、本机路径），并让 inventory 记住上次清单、只报变化。
