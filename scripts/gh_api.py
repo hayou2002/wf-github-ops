@@ -117,13 +117,15 @@ def main() -> int:
     create = sub.add_parser("create-repo", help="新建仓库")
     create.add_argument("--name", required=True)
     create.add_argument("--description", default="")
-    create.add_argument("--private", action="store_true")
+    visibility = create.add_mutually_exclusive_group(required=True)
+    visibility.add_argument("--private", action="store_true")
+    visibility.add_argument("--public", dest="private", action="store_false")
 
     topics = sub.add_parser("topics", help="替换仓库 topics")
     topics.add_argument("--repo", required=True, help="owner/name")
     topics.add_argument("--names", required=True, help="逗号分隔")
 
-    release = sub.add_parser("release", help="按已推送的 tag 建 Release")
+    release = sub.add_parser("release", help="按已推送的 tag 建草稿 Release，不公开发布")
     release.add_argument("--repo", required=True, help="owner/name")
     release.add_argument("--tag", required=True)
     release.add_argument("--name", default="")
@@ -155,7 +157,7 @@ def main() -> int:
             result = call(
                 "POST",
                 f"/repos/{args.repo}/releases",
-                {"tag_name": args.tag, "name": args.name or args.tag, "body": body},
+                {"tag_name": args.tag, "name": args.name or args.tag, "body": body, "draft": True},
                 args.dry_run,
             )
     except json.JSONDecodeError as exc:

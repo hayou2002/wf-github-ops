@@ -1,22 +1,22 @@
 # wf-github-ops
 
-> 当前版本：`0.0.3`（2026-12-12）
+> 当前版本 `0.0.4`
 
 ![wf-github-ops 工作流示意:本机仓库经体检后推送,再回读远端确认](assets/readme/hero.svg)
 
-本地 Git 仓库的整理与上传工作流:先看清现场,再决定传什么,上传前体检,传完把远端也收拾干净。
+查清本地改动、提交、GitHub 默认分支、最新发布和安装副本之间的差异。只查状态时不会同步、推送或清理。
 
-给「只会用 GitHub 下载东西、存自己的东西」的人写的。命令都给全了,不需要先学 Git。
+[批量盘点与 ZIP 自检](references/delivery.md) · [复杂项目治理](references/governance.md) · [日常操作](references/daily-git.md)
 
 ## 它会做什么
 
-**底座(默认全走,按支线裁剪)**:盘点 → 定范围 → 体检 → 提交/同步 → 推送 → 验证
+按目标选步骤。提交、推送、合并和发 Release 分别以用户要求为准。
 
 **支线(选一条)**:
 
 | 支线 | 什么时候走 | 产出 |
 | --- | --- | --- |
-| 1 备份上传 | 平时的改动要传上去(默认) | 远端已同步 |
+| 1 备份上传 | 明确要求上传 | 核对远端提交 |
 | 2 首次建库或公开 | 第一次把项目放上 GitHub | 一个能见人的仓库 |
 | 3 远端维护 | 只想收拾线上仓库 | 远端状态清单 |
 | 4 正式发布 | 走分支加 PR 再合并 | 合并进 main |
@@ -25,7 +25,7 @@
 
 - 凭据不进库:`.env`、密钥、令牌一律排除,只提交 `.env.example`。
 - 破坏性操作先问:删仓库、强推、清分支、改远端设置。
-- 传完要回读:远端真看到了什么,才算传完;绑定了 CI/部署就看 Checks/Deployment,PR 合并后本地 `main` 要 `pull`。
+- 上传后回读目标提交、Checks 与部署状态。合并后按需同步本地。
 - 已推送的历史优先 `revert`,不在共享分支强推;密钥泄露先轮换再清历史。
 
 ## 自带工具
@@ -38,11 +38,11 @@ py -3 scripts/check_hero_svg.py <hero.svg>    # hero 圆角与裁切结构检查
 
 `audit` 退出码 1（命中）说明有该拦的东西被跟踪了,先处理再提交;退出码 2（跑不动）就先 `git init`。
 
-远端的事不用开浏览器:新建仓库、改描述、发 Release 优先用 `scripts/gh_cli.py` 调 `gh`;`gh` 没有命令或明确失败时再退回 REST API,命令给全在 playbook 的支线里。
+使用已授权的 `gh` 查询 GitHub。批量核对可运行 `py -3 scripts/release_check.py <仓库A> <仓库B> --github`。去掉 `--github` 即为离线盘点。
 
 ## 日常 Git
 
-先看 `git status -sb` 和 `repo_scan.py inventory`；暂存用 `stash`，未推送的提交用 `reset`，已推送的用 `revert`；PR 合并后本地 `main` 必须 `pull`。完整命令与判断见 `references/daily-git.md`。
+切换分支前保护未提交内容。共享历史优先用 revert，删除和改写前确认恢复办法。
 
 ## README hero
 

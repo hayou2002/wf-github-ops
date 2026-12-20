@@ -6,7 +6,7 @@
 
 ```bash
 git status -sb
-git fetch --prune
+# 需要实时状态时只读查询目标远端，fetch 会更新本地引用
 py -3 scripts/repo_scan.py inventory <目录>
 git log --oneline --decorate -10
 ```
@@ -77,15 +77,7 @@ git log --left-right --graph HEAD...@{u}
 
 能快进就快进；已经分叉时，先看两边提交再选 merge 或 rebase。解决冲突后跑关联测试，再推送。不要对别人正在使用的分支做 rebase。
 
-PR 在云端合并后，本地必须补一步：
-
-```bash
-git switch main
-git pull --ff-only
-git branch -d <已合并分支>
-```
-
-不拉回本地，继续在旧 `main` 上开发，下一个功能就会基于过期代码。
+PR 合并先核对远端目标提交。仅当需要同步、无本地冲突且已确认分支时使用 `git pull --ff-only`。清理合并分支需要独立授权。
 
 ## 5. PR 与合并
 
@@ -102,18 +94,17 @@ gh pr create --fill
 gh pr checks --watch
 ```
 
-审查意见还在同一个分支改，追加提交并推送，PR 会自动更新。合并前确认 Checks 通过；合并后在本地 `git switch main && git pull --ff-only`。PR 状态是 `MERGED` 才算合并完成，不是 `OPEN`。
+按授权在原分支追加修订。合并前核对 Checks，合并后回读状态。
 
 ## 6. Worktree
 
 ```bash
 git worktree add ../<repo>-<feature> -b feat/<name>
 git worktree list
-git worktree remove ../<repo>-<feature>
-git worktree prune
+# 清理另行确认，先核对工作树与恢复路径
 ```
 
-新 worktree 不会复制 `.env` 和 `node_modules`。建好后要安全地补 `.env`、重新安装依赖，再运行项目。一个分支只在一个 worktree 里打开；合并后及时移除，避免目录越堆越多。
+新工作树按项目说明准备依赖，敏感配置遵循项目约定。合并后先检查独有文件和活跃占用，再决定是否清理。
 
 ## 7. 密钥、忽略清单与大文件
 
@@ -136,13 +127,7 @@ gh run list --limit 5
 
 ## 9. Release 顺序
 
-1. 从干净的主分支开始，本地测试和构建通过。
-2. bump 版本号，更新 CHANGELOG 或 Release notes。
-3. 打 `vX.Y.Z` tag，确认指向刚验证过的提交。
-4. 先构建安装包/附件，算出大小和哈希。
-5. 建草稿 Release，上传附件并核对大小、哈希和可下载性，再发布。
-6. 发布后更新版本检测/自动更新配置；先备份上一版，缓存时间设短一些。
-7. 回读 tag、说明和附件；发现严重问题时先恢复上一版更新配置或 Release，再修，不要静默让用户继续升级。
+按[交付清单](delivery.md)验证确切候选提交，草稿附件通过后再按授权发布。
 
 ## 10. 常用命令速查
 
@@ -157,4 +142,4 @@ gh run list --limit 5
 | 看分叉 | `git log --left-right --graph HEAD...@{u}` |
 | 建 worktree | `git worktree add ../<repo>-<feature> -b feat/<name>` |
 | 看 PR 检查 | `gh pr checks --watch` |
-| 发 Release | `gh release create vX.Y.Z --title vX.Y.Z --notes-file release-notes.md` |
+| 创建草稿 | `gh release create <tag> --target <SHA> --draft --notes-file <说明>` |

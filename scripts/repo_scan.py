@@ -76,6 +76,7 @@ def run_git(repo: Path, *args: str) -> tuple[int, str]:
     try:
         result = subprocess.run(
             ["git", "-C", str(repo), *args],
+            env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"},
             capture_output=True,
             text=True,
             errors="replace",
@@ -116,7 +117,9 @@ def describe(repo: Path) -> dict:
         except OSError:
             info["gitdir"] = ""
     code, remote = run_git(repo, "remote", "get-url", "origin")
-    info["remote"] = remote if code == 0 else ""
+    # Inventory output must not contain URL credentials, query strings or fragments.
+    safe = re.sub(r"(://)[^/]*@", r"\1", remote.split("?", 1)[0].split("#", 1)[0])
+    info["remote"] = safe if code == 0 else ""
     code, branch = run_git(repo, "rev-parse", "--abbrev-ref", "HEAD")
     info["branch"] = branch if code == 0 else "?"
     code, status = run_git(repo, "status", "--porcelain")
