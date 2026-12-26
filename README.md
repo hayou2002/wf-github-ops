@@ -1,12 +1,12 @@
 # wf-github-ops
 
-> 当前版本 `0.0.4`
+> 当前版本 `0.0.5`
 
 ![wf-github-ops 工作流示意:本机仓库经体检后推送,再回读远端确认](assets/readme/hero.svg)
 
-查清本地改动、提交、GitHub 默认分支、最新发布和安装副本之间的差异。只查状态时不会同步、推送或清理。
+查清本地改动、提交、GitHub 默认分支、最新发布和安装副本之间的差异。它也是复杂项目的 Git 治理中枢，统一管理工作线、分支、工作树、提交、合并门禁和面向非专业用户的项目状态。只查状态时不会同步、推送或清理。
 
-[批量盘点与 ZIP 自检](references/delivery.md) · [复杂项目治理](references/governance.md) · [日常操作](references/daily-git.md)
+[批量盘点与 ZIP 自检](references/delivery.md) · [复杂项目治理](references/governance.md) · [日常操作](references/daily-git.md) · [合并门禁与项目汇报](references/governance.md)
 
 ## 它会做什么
 
