@@ -4,7 +4,7 @@
   "route": "本地 git 整理、传 GitHub、日常同步/暂存/回滚、分支/worktree 清理、PR 回读、发 Release",
   "status": "active",
   "created": "2026-11-13",
-  "updated": "2026-12-20",
+  "updated": "2026-12-27",
   "sources": [
     {
       "name": "beautify-github-readme",
@@ -172,7 +172,7 @@
       }
     }
   ],
-  "env_digest": "70cf300a707decd43349e7f338e1f366d8eb5067af66c66aee37a1b0c381502c",
+  "env_digest": "158a9d80e1e5476f8fd7a6aa8c41585547da96443b6871304766f3577eac216b",
   "scripts": [
     {
       "name": "release_check",
@@ -271,6 +271,11 @@
       "date": "2026-12-20",
       "version": "0.0.4",
       "reason": "按授权分流，加入多仓库版本核对、工作流 ZIP 检查和复杂项目交付治理"
+    },
+    {
+      "date": "2026-12-27",
+      "version": "0.0.6",
+      "reason": "整合共享主路由与专业边界，补充回归证据"
     }
   ],
   "schema": 2,
