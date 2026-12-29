@@ -1,72 +1,51 @@
 # wf-github-ops
 
-> 当前版本 `0.0.5`
+![从本地仓库检查到推送与远端核对](assets/readme/hero.svg)
 
-![wf-github-ops 工作流示意:本机仓库经体检后推送,再回读远端确认](assets/readme/hero.svg)
+**让 AI 助手帮你管理 Git 仓库、维护 GitHub 首页和发布安装包。**
 
-查清本地改动、提交、GitHub 默认分支、最新发布和安装副本之间的差异。它也是复杂项目的 Git 治理中枢，统一管理工作线、分支、工作树、提交、合并门禁和面向非专业用户的项目状态。只查状态时不会同步、推送或清理。
+想知道一项修改有没有上线？它能分别核对本地文件、已提交的代码、GitHub 默认分支、最新 Release 和实际安装副本，告诉你差异在哪里。部署状态需要单独验证。
 
-[批量盘点与 ZIP 自检](references/delivery.md) · [复杂项目治理](references/governance.md) · [日常操作](references/daily-git.md) · [合并门禁与项目汇报](references/governance.md)
+[快速安装](#快速安装) · [使用示例](#使用示例) · [最新版下载](https://github.com/hayou2002/wf-github-ops/releases/latest)
 
-## 它会做什么
+## 能帮你做什么
 
-按目标选步骤。提交、推送、合并和发 Release 分别以用户要求为准。
+| 任务 | 你会得到什么 |
+| --- | --- |
+| 仓库盘点 | 哪些文件改了、哪些提交尚未推送、哪些项目的安装版本落后 |
+| 提交与同步 | 本次提交包含什么，推到了哪个分支，远端是否一致 |
+| README 维护 | 面向新读者的项目介绍、安装入口、使用示例与文档导航 |
+| 版本发布 | 对应指定提交的 Release、安装包以及附件校验结果 |
+| 多人协作 | 各条工作线的负责人、依赖、合并顺序和回退方案 |
 
-**支线(选一条)**:
-
-| 支线 | 什么时候走 | 产出 |
-| --- | --- | --- |
-| 1 备份上传 | 明确要求上传 | 核对远端提交 |
-| 2 首次建库或公开 | 第一次把项目放上 GitHub | 一个能见人的仓库 |
-| 3 远端维护 | 只想收拾线上仓库 | 远端状态清单 |
-| 4 正式发布 | 走分支加 PR 再合并 | 合并进 main |
-
-## 红线
-
-- 凭据不进库:`.env`、密钥、令牌一律排除,只提交 `.env.example`。
-- 破坏性操作先问:删仓库、强推、清分支、改远端设置。
-- 上传后回读目标提交、Checks 与部署状态。合并后按需同步本地。
-- 已推送的历史优先 `revert`,不在共享分支强推;密钥泄露先轮换再清历史。
-
-## 自带工具
+## 快速安装
 
 ```bash
-py -3 scripts/repo_scan.py inventory <目录>   # 盘本机仓库:分支、未提交、未推送、落后/分叉、stash、worktree
-py -3 scripts/repo_scan.py audit <目录>       # 体检:凭据文件、超大文件、内容里的密钥与本机路径
-py -3 scripts/check_hero_svg.py <hero.svg>    # hero 圆角与裁切结构检查
+npx skills add hayou2002/wf-github-ops --skill wf-github-ops
 ```
 
-`audit` 退出码 1（命中）说明有该拦的东西被跟踪了,先处理再提交;退出码 2（跑不动）就先 `git init`。
+也可以从 [Releases](https://github.com/hayou2002/wf-github-ops/releases/latest) 下载安装包，解压后把 `wf-github-ops/` 导入助手的技能目录。
 
-使用已授权的 `gh` 查询 GitHub。批量核对可运行 `py -3 scripts/release_check.py <仓库A> <仓库B> --github`。去掉 `--github` 即为离线盘点。
+本地操作需要 Git。内置检查脚本使用 Python 3，建议 3.11 或以上。操作 GitHub 时使用已登录且具备相应仓库权限的 GitHub CLI（`gh`）。[查看可选工具](references/environment.md)
 
-## 日常 Git
+## 使用示例
 
-切换分支前保护未提交内容。共享历史优先用 revert，删除和改写前确认恢复办法。
+在项目目录里打开助手，试着提出一个具体目标：
 
-## README hero
+> 用 wf-github-ops 看看哪些修改还没有推送，只列清单。
 
-新建仓库默认带 `assets/readme/hero.svg`。先出 2–3 个方向小样，用户确认后再做；
-圆角用外层 `rx` + `clipPath` 裁住所有装饰，四角 alpha 必须为 0。
-结构检查：`py -3 scripts/check_hero_svg.py assets/readme/hero.svg`。
+> 帮我更新首页，让新用户知道这个工具能做什么、怎么安装。保留原来的头图，先给我看本地稿。
 
-## 安装
+> 对比最新正式版和当前主分支，列出还没发版的功能，先不要创建 Release。
 
-```bash
-npx skills add hayou2002/wf-github-ops
-```
+只查状态时不会改动仓库。提交、推送、合并、发布和部署分别按授权执行。删除、强推或改写共享历史前，会说明影响和恢复办法。
 
-## 依赖
+## 深入使用
 
-按支线按需挂:`oil-explore`、`oil-diff`、`oil-govern`、`beautify-github-readme`、`oil-tone`、`git-ship`。不装也能走底座,只是少几个帮手。日常命令见 `references/daily-git.md`。
+[日常 Git 操作](references/daily-git.md) · [版本盘点与 ZIP 校验](references/delivery.md) · [多分支与工作树协作](references/governance.md) · [首页与配图](references/hero.md)
 
-## 同系列
+## 相关项目
 
-- [wf-maker](https://github.com/hayou2002/wf-maker):把流程做成工作流 Skill
-- [wf-design](https://github.com/hayou2002/wf-design):网页、演示、图片、正式文件
-- [wf-vibecode](https://github.com/hayou2002/wf-vibecode):日常 Vibe Coding
-- [wf-hana-app](https://github.com/hayou2002/wf-hana-app):Hana 扩展应用开发
+[wf-maker](https://github.com/hayou2002/wf-maker) · [wf-design](https://github.com/hayou2002/wf-design) · [wf-vibecode](https://github.com/hayou2002/wf-vibecode) · [wf-hana-app](https://github.com/hayou2002/wf-hana-app)
 
-## 许可
-
-MIT
+[MIT 许可](LICENSE)

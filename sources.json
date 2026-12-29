@@ -4,7 +4,7 @@
   "route": "本地 git 整理、传 GitHub、日常同步/暂存/回滚、分支/worktree 清理、PR 回读、发 Release",
   "status": "active",
   "created": "2026-11-13",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": [
     {
       "name": "beautify-github-readme",
@@ -172,7 +172,7 @@
       }
     }
   ],
-  "env_digest": "158a9d80e1e5476f8fd7a6aa8c41585547da96443b6871304766f3577eac216b",
+  "env_digest": "64d815a7db95e354d6ed615c56e81607e0493ffda4fcd018eef0597b58b51cbe",
   "scripts": [
     {
       "name": "release_check",
@@ -276,6 +276,11 @@
       "date": "2026-12-27",
       "version": "0.0.6",
       "reason": "整合共享主路由与专业边界，补充回归证据"
+    },
+    {
+      "date": "2026-12-29",
+      "version": "0.0.7",
+      "reason": "README 面向新读者介绍项目、安装和用法，区分使用示例与内部案例；更新本项目首页"
     }
   ],
   "schema": 2,

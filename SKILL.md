@@ -3,7 +3,7 @@ name: wf-github-ops
 description: "触发场景：Git 与 GitHub 的仓库盘点、版本核对、同步、提交、推送、回滚、分支与工作树治理、README、Release 和多仓库交付。只处理请求的范围。不用于普通代码开发、单纯审查或生产部署。"
 license: MIT
 metadata:
-  version: "0.0.6"
+  version: "0.0.7"
 ---
 
 # Git 与 GitHub 交付
@@ -30,7 +30,8 @@ metadata:
 | 暂存、同步、回滚 | 按[日常操作](references/daily-git.md)选对应段落，保护用户修改。先辨认 index 暂存与 stash 收起工作区的区别 |
 | 提交或推送 | 核对仓库根、目标分支、上游、既有暂存与本次文件。执行 `repo_scan.py audit`，人工复核待提交或待推送内容。仅处理授权范围，提交后核对差异，推送后回读目标 SHA |
 | 首次建库、远端维护 | [操作手册](references/playbook.md) 对应支线。核实所有者、可见性、分支保护和外部影响 |
-| 发 Release、更新首页 | [版本与交付](references/delivery.md) 按目标核对文档、标签、附件与回退。仅完整 PR 合并请求才交 `git-ship` |
+| 编写或更新 README | 按[首页内容与验收](references/delivery.md#readme-首页)面向新读者介绍项目；视觉改造再看[门面手册](references/playbook.md)。只改文档不自动发布 |
+| 发 Release | [版本与交付](references/delivery.md) 按目标核对文档、标签、附件与回退。仅完整 PR 合并请求才交 `git-ship` |
 | 多组件联动、长期分支、工作树冲突或回退风险 | 读[复杂项目治理](references/governance.md)，建立工作线状态并按合并门禁推进 |
 
 ## 执行边界

@@ -168,7 +168,7 @@ git -C <仓库> log --oneline -3 origin/main
 先定模式,只选一个:
 
 - 只做视觉:用 `beautify-github-readme` 的 asset-only 模式,不改 README 文字。
-- 重做整个 README:用它的 README 模式,按「hero → 证明 → 是什么 → 怎么用」重排。
+- 重做整个 README：先按[首页内容与验收](delivery.md#readme-首页)组织项目介绍与使用入口。需要视觉重排再用 README 模式；只改文案跳过 SVG 制作，提交与推送各按授权执行。
 
 默认产出纯 SVG,放在 `assets/readme/`:
 
