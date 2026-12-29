@@ -1,6 +1,6 @@
 # wf-github-ops
 
-![从本地仓库检查到推送与远端核对](assets/readme/hero.svg)
+![wf-github-ops：小猫邮递局，分岔的轨道送出包裹，纸飞机带回回执](assets/readme/hero.webp)
 
 **让 AI 助手帮你管理 Git 仓库、维护 GitHub 首页和发布安装包。**
 
